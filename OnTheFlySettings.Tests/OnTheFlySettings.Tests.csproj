@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Amazon.Lambda.TestUtilities" Version="4.3.0" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
     <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.EventGrid" Version="3.4.2" />
@@ -19,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\OnTheFlySettings.AWSLambda\OnTheFlySettings.AWSLambda.csproj" />
     <ProjectReference Include="..\OnTheFlySettings.AWSSecretManager.Client\OnTheFlySettings.AWSSecretManager.Client.csproj" />
     <ProjectReference Include="..\OnTheFlySettings.AzureFunctions\OnTheFlySettings.AzureFunctions.csproj" />
     <ProjectReference Include="..\OnTheFlySettings.AzureKeyVault.Client\OnTheFlySettings.AzureKeyVault.Client.csproj" />
