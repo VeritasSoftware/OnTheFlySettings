@@ -62,7 +62,7 @@ public class OnTheFlySettingsAWSLambda
 
             if (!string.Equals(secretName, _clientSettings.AWS.SecretId, StringComparison.OrdinalIgnoreCase))
             {
-                context.Logger.LogInformation($"Secret '{secretId}' does not match configured SecretId '{_clientSettings.AWS.SecretId}'. Skipping sync...");
+                context.Logger.LogInformation($"Secret '{secretName}' does not match configured SecretId '{_clientSettings.AWS.SecretId}'. Skipping sync...");
                 return;
             }
 
