@@ -43,6 +43,7 @@ It supports `various settings sources`.
     - [.NET Azure Client for endpoints](#net-azure-client-for-endpoints)
     - [.NET AWS Client for endpoints](#net-aws-client-for-endpoints)
     - [Azure Functions Client for endpoints](#azure-functions-client-for-endpoints)
+    - [AWS Lambda Client for endpoints](#aws-lambda-client-for-endpoints)
 
 ## Plugging in the framework
 
@@ -563,5 +564,13 @@ Read [more](/OnTheFlySettings.AWSSecretManager.Client).
 A .NET Azure Functions Client library is provided for updating the target API/App settings when the underlying secret in Azure Key Vault is updated.
 
 Read [more](/OnTheFlySettings.AzureFunctions).
+
+[Table of Contents](#table-of-contents)
+
+### AWS Lambda Client for endpoints
+
+A .NET AWS Lambda Client library is provided for updating the target API/App settings when the underlying secret in AWS Secrets Manager is updated.
+
+Read [more](/OnTheFlySettings.AWSLambda).
 
 [Table of Contents](#table-of-contents)
