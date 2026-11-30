@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
@@ -10,14 +10,32 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <!-- Generate ready to run images during publishing to improve cold start time. -->
     <PublishReadyToRun>false</PublishReadyToRun>
+
+	  <IsPackable>true</IsPackable>
+	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <Authors>Shantanu</Authors>
+	  <Company>Veritas Software</Company>
+	  <Description>AWS Lambda Client for OnTheFlySettings endpoints.</Description>
+	  <PackageProjectUrl>https://github.com/VeritasSoftware/OnTheFlySettings</PackageProjectUrl>
+	  <PackageReadmeFile>README.md</PackageReadmeFile>
+	  <RepositoryUrl>https://github.com/VeritasSoftware/OnTheFlySettings</RepositoryUrl>
+	  <PackageReleaseNotes>Initial release.</PackageReleaseNotes>
+	  <PackageTags>asp net core aws secrets manager client lambda function on the fly settings dynamic without restarting API application runtime</PackageTags>
+	  <Version>1.0.0</Version>
+	  <AssemblyVersion>1.0.0.0</AssemblyVersion>
+	  <FileVersion>1.0.0.0</FileVersion>
+	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
+	<ItemGroup>
+		<None Include="README.md">
+			<PackagePath>\</PackagePath>
+			<Pack>True</Pack>
+		</None>
+	</ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Amazon.Lambda.Annotations" Version="2.4.2" />
     <PackageReference Include="Amazon.Lambda.CloudWatchEvents" Version="5.1.0" />
-    <PackageReference Include="Amazon.Lambda.Core" Version="3.4.0" />
     <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="3.0.1" />
-    <PackageReference Include="AWSSDK.SecretsManager" Version="4.1.1.2" />
-  </ItemGroup>
+  </ItemGroup>	
   <ItemGroup>
     <ProjectReference Include="..\OnTheFlySettings.AWSSecretManager.Client\OnTheFlySettings.AWSSecretManager.Client.csproj" />
   </ItemGroup>
