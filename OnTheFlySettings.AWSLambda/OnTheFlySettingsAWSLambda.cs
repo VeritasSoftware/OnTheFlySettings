@@ -3,6 +3,7 @@ using Amazon.Lambda.Core;
 using OnTheFlySettings.AWSSecretManager.Client;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 
 // Assembly attribute to enable the Lambda function's JSON input to be converted into a .NET class.
 [assembly: LambdaSerializer(typeof(Amazon.Lambda.Serialization.SystemTextJson.DefaultLambdaJsonSerializer))]
@@ -12,10 +13,12 @@ namespace OnTheFlySettings.AWSLambda;
 public class OnTheFlySettingsAWSLambda
 {
     private readonly IOnTheFlySettingsClient _onTheFlySettingsClient;
+    private readonly ClientSettings _clientSettings;
 
-    public OnTheFlySettingsAWSLambda(IOnTheFlySettingsClient onTheFlySettingsClient)
+    public OnTheFlySettingsAWSLambda(IOnTheFlySettingsClient onTheFlySettingsClient, ClientSettings clientSettings)
     {
         _onTheFlySettingsClient = onTheFlySettingsClient ?? throw new ArgumentNullException(nameof(onTheFlySettingsClient));
+        _clientSettings = clientSettings ?? throw new ArgumentNullException(nameof(clientSettings));
     }
 
     public async Task FunctionHandler(CloudWatchEvent<SecretsManagerCloudTrailDetail> evnt, ILambdaContext context)
@@ -52,6 +55,17 @@ public class OnTheFlySettingsAWSLambda
         try
         {
             context.Logger.LogInformation($"Syncing secret '{secretId}' to OnTheFlySettings...");
+
+            var secretName = Regex.Match(secretId, @"^.*?secret\:(?<name>.*)\-.*$").Groups["name"].Value;
+
+            context.Logger.LogInformation($"Extracted secret name: {secretName}");
+
+            if (!string.Equals(secretName, _clientSettings.AWS.SecretId, StringComparison.OrdinalIgnoreCase))
+            {
+                context.Logger.LogInformation($"Secret '{secretId}' does not match configured SecretId '{_clientSettings.AWS.SecretId}'. Skipping sync...");
+                return;
+            }
+
             context.Logger.LogInformation($"Fetching all secrets from AWS Secrets Manager for secret '{secretId}'...");
 
             var settings = await _onTheFlySettingsClient.GetAllAWSSecretManagerSecretsAsync();
