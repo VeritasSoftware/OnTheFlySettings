@@ -51,7 +51,8 @@ namespace OnTheFlySettings.AWSSecretManager.Client
 
             var options = new JsonSerializerOptions
             {
-                 PropertyNameCaseInsensitive = true
+                PropertyNameCaseInsensitive = true,
+                Converters = { new MyJsonConverter() }
             };
 
             var settings = JsonSerializer.Deserialize<IDictionary<string, string>>(secretResponse.SecretString, options);
